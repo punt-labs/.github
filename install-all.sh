@@ -101,6 +101,9 @@ run_installer "$GH/z-spec/2d50236/install.sh"
 banner "mcp-proxy"
 run_installer "$GH/mcp-proxy/1817fa3/install.sh"
 
+banner "oo-ratchet"
+run_installer "$GH/python-oo-ratchet/82e8401/install.sh"
+
 # --- Step 3: Pure plugins (no CLI, marketplace-only) ---
 
 banner "Plugins"
@@ -143,6 +146,6 @@ cleanup_https_rewrite
 # --- Done ---
 
 printf '\n%b%bAll Punt Labs tools are installed!%b\n\n' "$GREEN" "$BOLD" "$NC"
-printf 'CLIs:    beadle, biff, ethos, lux, mcp-proxy, punt, quarry, vox, z-spec\n'
-printf 'Plugins: biff, ethos, lux, prfaq, punt, quarry, vox, z-spec\n\n'
+printf 'CLIs:    beadle, biff, ethos, lux, mcp-proxy, oo-ratchet, punt, quarry, vox, z-spec\n'
+printf 'Plugins: biff, ethos, lux, oo-ratchet, prfaq, punt, quarry, vox, z-spec\n\n'
 printf 'Restart Claude Code twice to activate all plugins.\n\n'
