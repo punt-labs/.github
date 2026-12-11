@@ -75,7 +75,7 @@ run_installer "$GH/claude-plugins/04c4ca5/install.sh"
 # Each installer handles its own pre-flight (Python, uv, SSH fallback).
 
 banner "punt-kit"
-run_installer "$GH/punt-kit/8e2d51e/install.sh"
+run_installer "$GH/punt-kit/e8e1c40/install.sh"
 
 banner "beadle"
 run_installer "$GH/beadle/355710a/install.sh"
