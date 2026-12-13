@@ -87,7 +87,7 @@ banner "quarry"
 run_installer "$GH/quarry/2b44560/install.sh"
 
 banner "vox"
-run_installer "$GH/vox/b737c24/install.sh"
+run_installer "$GH/vox/5644c72c/install.sh"
 
 banner "lux"
 run_installer "$GH/lux/775ec7af/install.sh"
