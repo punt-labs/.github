@@ -90,7 +90,7 @@ banner "vox"
 run_installer "$GH/vox/ebf8d7c8/install.sh"
 
 banner "lux"
-run_installer "$GH/lux/775ec7af/install.sh"
+run_installer "$GH/lux/97daf2e9/install.sh"
 
 banner "ethos"
 run_installer "$GH/ethos/9c84347f/install.sh"
