@@ -102,7 +102,7 @@ banner "mcp-proxy"
 run_installer "$GH/mcp-proxy/1817fa3/install.sh"
 
 banner "oo-ratchet"
-run_installer "$GH/python-oo-ratchet/e35a1ed/install.sh"
+run_installer "$GH/python-oo-ratchet/0fc23be/install.sh"
 
 # --- Step 3: Pure plugins (no CLI, marketplace-only) ---
 
