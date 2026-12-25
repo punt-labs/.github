@@ -74,6 +74,10 @@ run_installer "$GH/claude-plugins/04c4ca5/install.sh"
 # --- Step 2: CLI tools ---
 # Each installer handles its own pre-flight (Python, uv, SSH fallback).
 
+# mcp-proxy goes first: other tools' hooks, such as biff's, run through it.
+banner "mcp-proxy"
+run_installer "$GH/mcp-proxy/af23cdb/install.sh"
+
 banner "punt-kit"
 run_installer "$GH/punt-kit/e8e1c40/install.sh"
 
@@ -97,9 +101,6 @@ run_installer "$GH/ethos/e2c86db8/install.sh"
 
 banner "z-spec"
 run_installer "$GH/z-spec/fb966b4/install.sh"
-
-banner "mcp-proxy"
-run_installer "$GH/mcp-proxy/af23cdb/install.sh"
 
 banner "oo-ratchet"
 run_installer "$GH/python-oo-ratchet/a4d90f9/install.sh"
