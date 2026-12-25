@@ -51,7 +51,7 @@ Exploratory bets on where programming is going.
 All CLIs and all Claude Code plugins in a single command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/punt-labs/.github/b874a96/install-all.sh | sh
+curl -fsSL https://raw.githubusercontent.com/punt-labs/.github/59946b3/install-all.sh | sh
 ```
 
 ## PyPI Packages
