@@ -96,10 +96,10 @@ banner "ethos"
 run_installer "$GH/ethos/e2c86db8/install.sh"
 
 banner "z-spec"
-run_installer "$GH/z-spec/2d50236/install.sh"
+run_installer "$GH/z-spec/fb966b4/install.sh"
 
 banner "mcp-proxy"
-run_installer "$GH/mcp-proxy/1817fa3/install.sh"
+run_installer "$GH/mcp-proxy/af23cdb/install.sh"
 
 banner "oo-ratchet"
 run_installer "$GH/python-oo-ratchet/a4d90f9/install.sh"
