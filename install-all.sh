@@ -93,7 +93,7 @@ banner "lux"
 run_installer "$GH/lux/423bdf3d/install.sh"
 
 banner "ethos"
-run_installer "$GH/ethos/20460974/install.sh"
+run_installer "$GH/ethos/e2c86db8/install.sh"
 
 banner "z-spec"
 run_installer "$GH/z-spec/2d50236/install.sh"
