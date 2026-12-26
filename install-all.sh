@@ -166,5 +166,5 @@ fi
 
 printf '\n%b%bAll Punt Labs tools are installed!%b\n\n' "$GREEN" "$BOLD" "$NC"
 printf 'CLIs:    beadle, biff, ethos, lux, mcp-proxy, oo-ratchet, punt, quarry, vox, z-spec\n'
-printf 'Plugins: biff, ethos, lux, oo-ratchet, prfaq, punt, quarry, vox, z-spec\n\n'
+printf 'Plugins: beadle, biff, ethos, lux, oo-ratchet, prfaq, punt, quarry, vox, z-spec\n\n'
 printf 'Restart Claude Code twice to activate all plugins.\n\n'
