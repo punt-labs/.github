@@ -79,7 +79,7 @@ banner "mcp-proxy"
 run_installer "$GH/mcp-proxy/af23cdb/install.sh"
 
 banner "punt-kit"
-run_installer "$GH/punt-kit/20d3dca/install.sh"
+run_installer "$GH/punt-kit/ba49435/install.sh"
 
 banner "beadle"
 run_installer "$GH/beadle/355710a/install.sh"
