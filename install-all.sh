@@ -4,9 +4,10 @@
 #
 # This is a thin orchestrator. Each CLI tool has its own installer that handles
 # pre-flight checks, uv setup, and plugin registration independently. This
-# script downloads each one and runs it in sequence, failing if a download or
-# an installer fails, and adds the pure-plugin installs that have no
-# standalone installer. Child installer URLs are pinned to auditable SHAs.
+# script downloads each one and runs it in sequence, and adds the pure-plugin
+# installs that have no standalone installer. A tool that fails does not stop
+# the others: the script lists every failure at the end and exits 1. Child
+# installer URLs are pinned to auditable SHAs.
 set -eu
 
 # --- Colors (disabled when not a terminal) ---
@@ -24,14 +25,23 @@ banner() { printf '\n%b── %s ──%b\n\n' "$BOLD" "$1" "$NC"; }
 
 GH="https://raw.githubusercontent.com/punt-labs"
 
+# One line per failure, reported at the end.
+FAILURES=""
+record_failure() {
+  printf '  %b✗%b %s\n' "$YELLOW" "$NC" "$1"
+  FAILURES="${FAILURES}  - $1
+"
+}
+
 # Download a child installer to a temp file, then run it. Piping curl into sh
 # under `set -eu` (no pipefail in POSIX sh) turns a failed download into an
 # empty script that exits 0, so the orchestrator would report success. Two
-# steps make each failure observable. The installer reads /dev/null so it
-# cannot consume this script's own stdin when we are run as `curl ... | sh`.
-# The temp file is removed on every path; the INT/TERM trap is local to the
-# call and reset before returning, so it never competes with the later
-# cleanup_https_rewrite trap.
+# steps make each failure observable. A failure is recorded and the function
+# returns 0, so `set -e` does not stop the remaining installers. The installer
+# reads /dev/null so it cannot consume this script's own stdin when we are run
+# as `curl ... | sh`. The temp file is removed on every path; the INT/TERM trap
+# is local to the call and reset before returning, so it never competes with
+# the later cleanup_https_rewrite trap.
 run_installer() {
   url="$1"
   tmp="$(mktemp)" || fail "mktemp failed; cannot run installer: $url"
@@ -39,12 +49,14 @@ run_installer() {
   if ! curl -fsSL "$url" -o "$tmp"; then
     rm -f "$tmp"
     trap - INT TERM
-    fail "Download failed: $url"
+    record_failure "Download failed: $url"
+    return 0
   fi
   if ! sh "$tmp" < /dev/null; then
     rm -f "$tmp"
     trap - INT TERM
-    fail "Installer failed: $url"
+    record_failure "Installer failed: $url"
+    return 0
   fi
   rm -f "$tmp"
   trap - INT TERM
@@ -138,13 +150,19 @@ for plugin in $PURE_PLUGINS; do
   if claude plugin install "$plugin@punt-labs" --scope user < /dev/null 2>/dev/null; then
     ok "$plugin"
   else
-    warn "Failed to install $plugin (install manually: claude plugin install $plugin@punt-labs)"
+    record_failure "Plugin failed: $plugin (install manually: claude plugin install $plugin@punt-labs)"
   fi
 done
 
 cleanup_https_rewrite
 
 # --- Done ---
+
+if [ -n "$FAILURES" ]; then
+  printf '\n%b%bSome installs failed:%b\n%s\n' "$YELLOW" "$BOLD" "$NC" "$FAILURES"
+  printf 'Every other tool was installed. Fix the errors above, then run this script again.\n\n'
+  exit 1
+fi
 
 printf '\n%b%bAll Punt Labs tools are installed!%b\n\n' "$GREEN" "$BOLD" "$NC"
 printf 'CLIs:    beadle, biff, ethos, lux, mcp-proxy, oo-ratchet, punt, quarry, vox, z-spec\n'
