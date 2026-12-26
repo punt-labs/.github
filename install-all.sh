@@ -156,6 +156,21 @@ done
 
 cleanup_https_rewrite
 
+# A child installer can succeed without its plugin (beadle falls back to a
+# standalone MCP server), so ask Claude Code what is installed.
+PLUGINS="beadle biff ethos lux oo-ratchet prfaq punt quarry vox z-spec"
+INSTALLED_PLUGINS=""
+if plugin_list="$(claude plugin list < /dev/null 2>/dev/null)"; then
+  for plugin in $PLUGINS; do
+    case "$plugin_list" in
+      *" $plugin@punt-labs"*) INSTALLED_PLUGINS="${INSTALLED_PLUGINS:+$INSTALLED_PLUGINS, }$plugin" ;;
+      *) record_failure "Plugin not installed: $plugin (install manually: claude plugin install $plugin@punt-labs)" ;;
+    esac
+  done
+else
+  record_failure "Could not list Claude Code plugins; check with: claude plugin list"
+fi
+
 # --- Done ---
 
 if [ -n "$FAILURES" ]; then
@@ -166,5 +181,5 @@ fi
 
 printf '\n%b%bAll Punt Labs tools are installed!%b\n\n' "$GREEN" "$BOLD" "$NC"
 printf 'CLIs:    beadle, biff, ethos, lux, mcp-proxy, oo-ratchet, punt, quarry, vox, z-spec\n'
-printf 'Plugins: beadle, biff, ethos, lux, oo-ratchet, prfaq, punt, quarry, vox, z-spec\n\n'
+printf 'Plugins: %s\n\n' "$INSTALLED_PLUGINS"
 printf 'Restart Claude Code twice to activate all plugins.\n\n'
