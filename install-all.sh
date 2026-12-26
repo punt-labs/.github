@@ -78,6 +78,9 @@ run_installer "$GH/claude-plugins/04c4ca5/install.sh"
 banner "mcp-proxy"
 run_installer "$GH/mcp-proxy/af23cdb/install.sh"
 
+banner "oo-ratchet"
+run_installer "$GH/python-oo-ratchet/a4d90f9/install.sh"
+
 banner "punt-kit"
 run_installer "$GH/punt-kit/ba49435/install.sh"
 
@@ -101,9 +104,6 @@ run_installer "$GH/ethos/e2c86db8/install.sh"
 
 banner "z-spec"
 run_installer "$GH/z-spec/fb966b4/install.sh"
-
-banner "oo-ratchet"
-run_installer "$GH/python-oo-ratchet/a4d90f9/install.sh"
 
 # --- Step 3: Pure plugins (no CLI, marketplace-only) ---
 
