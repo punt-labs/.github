@@ -91,7 +91,7 @@ banner "mcp-proxy"
 run_installer "$GH/mcp-proxy/af23cdb/install.sh"
 
 banner "oo-ratchet"
-run_installer "$GH/python-oo-ratchet/defb5f7/install.sh"
+run_installer "$GH/python-oo-ratchet/e373efb/install.sh"
 
 banner "punt-kit"
 run_installer "$GH/punt-kit/ba49435/install.sh"
