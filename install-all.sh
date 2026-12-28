@@ -100,7 +100,7 @@ banner "beadle"
 run_installer "$GH/beadle/355710a/install.sh"
 
 banner "biff"
-run_installer "$GH/biff/44f1aee2/install.sh"
+run_installer "$GH/biff/025a3ad6/install.sh"
 
 banner "quarry"
 run_installer "$GH/quarry/2b44560/install.sh"
