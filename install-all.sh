@@ -103,7 +103,7 @@ banner "biff"
 run_installer "$GH/biff/ab2dcb61/install.sh"
 
 banner "quarry"
-run_installer "$GH/quarry/2b44560/install.sh"
+run_installer "$GH/quarry/89ff0e8/install.sh"
 
 banner "vox"
 run_installer "$GH/vox/c1ae8dd8/install.sh"
